@@ -1,5 +1,5 @@
 import {CommonModule} from '@angular/common';
-import {AfterViewInit, Component, OnInit, output} from '@angular/core';
+import {AfterViewInit, Component, inject, OnInit, output} from '@angular/core';
 import {LeafletModule} from '@bluehalo/ngx-leaflet';
 import {LatLng, Layer, LeafletMouseEvent, tileLayer, marker, icon, circle, Map} from 'leaflet';
 import {MatButtonModule} from '@angular/material/button';
@@ -28,6 +28,8 @@ export class MapComponent implements AfterViewInit {
   public latLng: LatLng = new LatLng(33.67, -101.82);
   public mag: number = 4.5;
   public range: number = 250;
+  public lastDaysSince: number = 60;
+
   public options: any = {
     layers: [
       tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 18, attribution: 'Open Street Map'}),
@@ -38,10 +40,10 @@ export class MapComponent implements AfterViewInit {
   public saveButtonDisabled: boolean = true;
   public map?: Map;
 
-  constructor(
-    private readonly dataService: DataService,
-    private readonly router: Router) {
+  private readonly dataService: DataService = inject(DataService);
+  private readonly router: Router = inject(Router);
 
+  constructor() {
   }
 
   public ngAfterViewInit(): void {
@@ -99,7 +101,12 @@ export class MapComponent implements AfterViewInit {
   }
 
   public saveLocation(): void {
-    this.dataService.saveLocation({latLng: this.latLng, mag: this.mag, range: this.range});
+    this.dataService.saveLocation({
+      latLng: this.latLng,
+      mag: this.mag,
+      range: this.range,
+      lastDaysSince: this.lastDaysSince
+    });
     this.router.navigate(['/']);
   }
 

@@ -4,4 +4,5 @@ export interface ILocation {
     latLng: LatLng;
     mag: number;
     range: number;
+    lastDaysSince: number;
 }

@@ -1,51 +1,61 @@
 <div class="row justify-content-center">
-    <div class="col-md-2 text-center">
-        <p>Choose Location</p>
-    </div>
+  <div class="col-md-2 text-center">
+    <p>Choose Location</p>
+  </div>
 </div>
 <div class="row justify-content-center">
-    <div class="col-md-8">
-        <div style="height: 300px;"
-            leaflet [leafletOptions]="options"
-            [leafletLayers]="markers"
-            (leafletClick)="handleClick($event)"
-            (leafletMapReady)="mapReady($event)">
-        </div>
+  <div class="col-md-8">
+    <div style="height: 300px;"
+         leaflet [leafletOptions]="options"
+         [leafletLayers]="markers"
+         (leafletClick)="handleClick($event)"
+         (leafletMapReady)="mapReady($event)">
     </div>
+  </div>
 </div>
 <div class="row justify-content-center">
-    <div class="col-md-2 text-center">
-        <p>longitude</p>{{latLng.lng | number: '1.2-4'}}
-    </div>
-    <div class="col-md-2 text-center">
-        <p>latitude</p>{{latLng.lat | number: '1.2-4'}}
-    </div>
+  <div class="col-md-2 text-center">
+    <p>longitude</p>{{ latLng.lng | number: '1.2-4' }}
+  </div>
+  <div class="col-md-2 text-center">
+    <p>latitude</p>{{ latLng.lat | number: '1.2-4' }}
+  </div>
 </div>
 <div class="row justify-content-center">
-    <div class="col-md-4 text-center">
-        <mat-form-field>
-            <mat-label>Minimum Magnitude</mat-label>
-            <mat-select [(value)]="mag">
-                <mat-option [value]="2.5">2.5+</mat-option>
-                <mat-option [value]="4.5">4.5+</mat-option>
-                <mat-option [value]="5">5+</mat-option>
-                <mat-option [value]="6">6+</mat-option>
-            </mat-select>
-        </mat-form-field>
-    </div>
-    <div class="col-md-4 text-center">
-        <mat-form-field>
-            <mat-label>Range (km)</mat-label>
-            <mat-select [(value)]="range" (valueChange)="rangeChange(latLng)">
-                <mat-option [value]="100">100km</mat-option>
-                <mat-option [value]="250">250km</mat-option>
-                <mat-option [value]="400">400km</mat-option>
-            </mat-select>
-        </mat-form-field>
-    </div>
+  <div class="col-md-4 text-center">
+    <mat-form-field>
+      <mat-label>Minimum Magnitude</mat-label>
+      <mat-select [(value)]="mag">
+        <mat-option [value]="2.5">2.5+</mat-option>
+        <mat-option [value]="4.5">4.5+</mat-option>
+        <mat-option [value]="5">5+</mat-option>
+        <mat-option [value]="6">6+</mat-option>
+      </mat-select>
+    </mat-form-field>
+  </div>
+  <div class="col-md-4 text-center">
+    <mat-form-field>
+      <mat-label>Last days since</mat-label>
+      <mat-select [(value)]="lastDaysSince">
+        <mat-option>30</mat-option>
+        <mat-option>60</mat-option>
+        <mat-option>90</mat-option>
+      </mat-select>
+    </mat-form-field>
+  </div>
+  <div class="col-md-4 text-center">
+    <mat-form-field>
+      <mat-label>Range (km)</mat-label>
+      <mat-select [(value)]="range" (valueChange)="rangeChange(latLng)">
+        <mat-option [value]="100">100km</mat-option>
+        <mat-option [value]="250">250km</mat-option>
+        <mat-option [value]="400">400km</mat-option>
+      </mat-select>
+    </mat-form-field>
+  </div>
 </div>
 <div class="row justify-content-center">
-    <div class="col-md-2 text-center">
-        <button mat-raised-button [disabled]="saveButtonDisabled" (click)="saveLocation()">Save</button>
-    </div>
+  <div class="col-md-2 text-center">
+    <button mat-raised-button [disabled]="saveButtonDisabled" (click)="saveLocation()">Save</button>
+  </div>
 </div>

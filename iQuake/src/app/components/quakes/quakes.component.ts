@@ -43,7 +43,8 @@ export class QuakesComponent implements OnInit {
   }
 
   public loadQuakes() {
-    this.quakeService.getQuakes(this.location ?? {latLng: new LatLng(0, 0), mag: 0, range: 250})
+    this.quakeService.getQuakes(this.location ??
+      {latLng: new LatLng(0, 0), mag: 0, range: 250, lastDaysSince: 30})
       .subscribe({
         next: (data) => {
           this.features = data.features
@@ -61,11 +62,9 @@ export class QuakesComponent implements OnInit {
       result = 'color: green;'
     } else if (magnitude <= 4.5) {
       result = 'color: blue;';
-    }
-    else if (magnitude <= 5) {
+    } else if (magnitude <= 5) {
       result = 'color: orange;';
-    }
-    else {
+    } else {
       result = 'color: red;';
     }
 
